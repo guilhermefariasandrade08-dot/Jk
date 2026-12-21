@@ -1,0 +1,85 @@
+-- Protected by Mnx Obfuscator | Public Enemy
+local hPokpqgmugD=#"oVFIP"
+--8182828w88s8jqiqoskqkwuduwiwqiqikskss888888
+local pft6DNpcQ5=tostring(86)
+--ia8a8s8d8d882829229929eskkwkajdsksjsisis
+local oUnZsCYM4vE=type(nil)
+--818281818818818181881919siiaiqkqqoqo
+local cojcVtCOt14Gj2fD4=math.floor(0)
+--OQIWOSOSOW8W8E7D7D6D66F6D6782829929WISJSJ
+local m44c5eNddPHDAb=type(nil)
+--oqiqoasiissisis87d6d5d5d6728292929299sisosoaoa
+local ro3HXX5qon=#"uPheVuAd"
+--828282828wisiqoqoaosososisisisiwiq99q9119919919
+local uVkpoYBtC=669
+--8181818199191919sisiwiqiqoaoaooaoa
+do local _=nil end
+--81818272728wueuwiwiwisskdjdjwjw
+if false then error("") end
+-- 81818181919191928wiwiwiwiw919191991iwiwiw92929
+do local _=nil end
+local tQEVAUn2beVfcaSy=math.abs(-98)
+local hIE1ytm9wjZ=math.floor(4)
+local lWURZjJTjKwb4=math.floor(2)
+if false then error("") end
+local xztMHCmXV_L4ekUG7={"7247646a000cd4cddb1182a24923595704739d866531fe4ba67adade1fcd455f8ec59f06d49f3c3e4c8205e3c64595e087c2cb2750512b6c93dcebb0ac367f788865ead5acf9b2009d","931e3942a308caeb6dd72dc994b9913f46f2da8d16d5bb56c030647d162700c193ad00979ee7cfdfb023d757df9360f28a42ec0b484568e3539fac0936726b25c4874c67e0df002c7c6f87653b1103dc44ace562"}
+local twYdzF6l0DSC={2,1}
+local ytzcLPEvi={"8fa01ab189b3800b51539d561efa74671a9f524a7bba1cfb523d7e41b9ed4a417a06e04bac39debee0c8fbfe291854772583e031176bf1eb24adcfbededfa22789cee2f3cf825246","bc9b6cc649ee91ed4f791c05d5d7ae77c0a8234728d909459049f2d59a217d64346e7a4dc43ee987dcb416bb2070832f7e09569b03be8db4748c3a436b2800049ec4b137853c1b600d3195ffb49421cf678f6c35"}
+local cW4jP29Aa={2,1}
+local u5qY1bUh26d={}
+for gMqVu9L7g=1,#twYdzF6l0DSC do u5qY1bUh26d[twYdzF6l0DSC[gMqVu9L7g]]=xztMHCmXV_L4ekUG7[gMqVu9L7g] end
+u5qY1bUh26d=table.concat(u5qY1bUh26d)
+local zAQvRlJj9_HtwF0={}
+for gMqVu9L7g=1,#cW4jP29Aa do zAQvRlJj9_HtwF0[cW4jP29Aa[gMqVu9L7g]]=ytzcLPEvi[gMqVu9L7g] end
+zAQvRlJj9_HtwF0=table.concat(zAQvRlJj9_HtwF0)
+local i84s5PPE4QWmyeyDh={}
+for gMqVu9L7g=1,#u5qY1bUh26d,2 do
+  i84s5PPE4QWmyeyDh[#i84s5PPE4QWmyeyDh+1]=tonumber(string.sub(u5qY1bUh26d,gMqVu9L7g,gMqVu9L7g+1),16)
+end
+local dHPfZpbJ79mWDh2UDn={168,10,4,139,251,228,171,72,36,13,111,181,179,203,27,102,248,31,184,208,106,107,205,229,69,249,227,47,219}
+for gMqVu9L7g=1,#i84s5PPE4QWmyeyDh do
+  i84s5PPE4QWmyeyDh[gMqVu9L7g]=bit32.bxor(i84s5PPE4QWmyeyDh[gMqVu9L7g],dHPfZpbJ79mWDh2UDn[(gMqVu9L7g-1)%#dHPfZpbJ79mWDh2UDn+1])
+end
+local dMI7VM626UnE6aPQJ={}
+for gMqVu9L7g=1,#zAQvRlJj9_HtwF0,2 do
+  dMI7VM626UnE6aPQJ[#dMI7VM626UnE6aPQJ+1]=tonumber(string.sub(zAQvRlJj9_HtwF0,gMqVu9L7g,gMqVu9L7g+1),16)
+end
+local bMCeFr_43FIw7cG={180,238,24,66,206,122,4,21,112,190,96,189,88,61,60,200,120,245,77,213,117,211,9,250,242,88,118,223,144}
+for gMqVu9L7g=1,#dMI7VM626UnE6aPQJ do
+  dMI7VM626UnE6aPQJ[gMqVu9L7g]=bit32.bxor(dMI7VM626UnE6aPQJ[gMqVu9L7g],bMCeFr_43FIw7cG[(gMqVu9L7g-1)%#bMCeFr_43FIw7cG+1])
+end
+local a34VKGMbe8={}
+for gMqVu9L7g=1,math.max(#i84s5PPE4QWmyeyDh,#dMI7VM626UnE6aPQJ) do
+  if i84s5PPE4QWmyeyDh[gMqVu9L7g] then a34VKGMbe8[#a34VKGMbe8+1]=i84s5PPE4QWmyeyDh[gMqVu9L7g] end
+  if dMI7VM626UnE6aPQJ[gMqVu9L7g] then a34VKGMbe8[#a34VKGMbe8+1]=dMI7VM626UnE6aPQJ[gMqVu9L7g] end
+end
+local iiE9sHbbemNNmTV={}
+local gj3w8eNKOu8bi=839050781
+for gMqVu9L7g=#a34VKGMbe8-1,1,-1 do
+  gj3w8eNKOu8bi=(gj3w8eNKOu8bi*1664525+1013904223)%4294967296
+  local xn6y67s8XgGPS49=gj3w8eNKOu8bi%(gMqVu9L7g+1)+1
+  iiE9sHbbemNNmTV[#iiE9sHbbemNNmTV+1]={gMqVu9L7g+1,xn6y67s8XgGPS49}
+end
+for gMqVu9L7g=#iiE9sHbbemNNmTV,1,-1 do
+  local yEVMECq5L=iiE9sHbbemNNmTV[gMqVu9L7g]
+  local hp2sqJEKeh0gXtEV=a34VKGMbe8[yEVMECq5L[1]]
+  a34VKGMbe8[yEVMECq5L[1]]=a34VKGMbe8[yEVMECq5L[2]]
+  a34VKGMbe8[yEVMECq5L[2]]=hp2sqJEKeh0gXtEV
+end
+local vjUqQLk8nfcFudz={166,174,90,145,4,43,226,225,221,63,235,6,27,136,226,121,232,191,45,232,21,66,10,234,5,108,14,35,81}
+local iK9gd5q1Pln4YAQf={}
+for gMqVu9L7g=1,#a34VKGMbe8 do
+  iK9gd5q1Pln4YAQf[gMqVu9L7g]=string.char(bit32.bxor(a34VKGMbe8[gMqVu9L7g],vjUqQLk8nfcFudz[(gMqVu9L7g-1)%#vjUqQLk8nfcFudz+1]))
+end
+local yP8rxQrfb=table.concat(iK9gd5q1Pln4YAQf)
+local cKItFpZWK22Ces=#"dHAp4H"
+local rpa8Gj_3CgPG2H=808
+if false then error("") end
+do local _=nil end
+do local _=nil end
+local xhmYG_1ZAvKlRZMvS,sJf3Ee3wHZT0=loadstring(yP8rxQrfb)
+if xhmYG_1ZAvKlRZMvS then
+  xhmYG_1ZAvKlRZMvS()
+else
+  error("Mnx | Public Enemy : "..tostring(sJf3Ee3wHZT0))
+end
