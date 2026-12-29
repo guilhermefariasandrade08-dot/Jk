@@ -1,3 +1,5 @@
+--XYRON HUB
+
 local str = "d3b34521ffde9904b7d17672a9d61c76";
 local str2 = "8.0";
 local str3 = "https://banana-hub.xyz" .. "/api/v8/check";
