@@ -20,17 +20,17 @@ local Settings = {
     FastAttack = false, -- Ligado automaticamente junto com AutoFarm
     HideQuestNpcs = true,
     HoldEnemiesInPlace = true,
-    FarmSpeed = 200,
+    FarmSpeed = 100,
     HitboxSize = 45,
-    HeightAboveMob = 16,
-    OrbitRadius = 18, -- Círculo maior ao redor do NPC/Boss
+    HeightAboveMob = 18,
+    OrbitRadius = 20, -- Círculo maior ao redor do NPC/Boss
     OrbitSpeed = 3.2,
     PullRadius = 30,
     AttackRange = 75,
     NpcBaseHeight = 5,
     NpcMaxRiseHeight = 14,
     NpcRiseSpeed = 2.0,
-    SaberQuestLevel = 220,
+    SaberQuestLevel = 200,
 }
 
 -- ========== COORDENADAS FIXAS DOS INIMIGOS ==========
