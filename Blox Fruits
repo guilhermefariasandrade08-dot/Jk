@@ -1,5 +1,5 @@
 --[[
-    XYRON HUB - Auto Farm (Tudo Incluso) + Órbita Larga + Quest Saber LV 220 + Diretor LV 230
+    XYRON HUB - Auto Farm (Tudo Incluso) + Órbita Larga + Quest Saber LV 200 + Diretor LV 230
 ]]
 
 getgenv().XYRON_FIXED_LOADED = false
@@ -626,7 +626,6 @@ local function MoveToCFrame(targetCF, stopDistance, shouldAbort)
     return false
 end
 
--- Equipa item específico (ex: Torch, Cup, Relic) OU o Soco (estilo de luta) apenas para atacar
 local FightingKeywords = {
     "combat", "dark step", "black leg", "electro", "water kung",
     "fishman karate", "dragon breath", "dragon claw", "superhuman",
@@ -701,7 +700,7 @@ local QuestList = {
     {175, 189, "SkyQuest", 2, "Dark Master"},
     {190, 209, "PrisonerQuest", 1, "Prisoner"},
     {210, 219, "PrisonerQuest", 2, "Dangerous Prisoner"},
-    {220, 250, "HeadJailerQuest", 1, "Ruthless Prisoner"},
+    {220, 250, "HeadJailerQuest", 1, "Cruel Prisoner"},
     {250, 274, "ColosseumQuest", 1, "Toga Warrior"},
     {275, 299, "ColosseumQuest", 2, "Gladiator"},
     {300, 324, "ImpelQuest", 1, "Military Soldier"},
@@ -914,6 +913,9 @@ local function GetQuestNpcPosition(questName, enemyName)
 
     local questBase = questName:lower():gsub("quest.$", "")
     local enemyLower = (enemyName or ""):lower()
+    local isJailerQuest = questName:lower():find("jailer", 1, true) ~= nil
+        or enemyLower:find("ruthless", 1, true) ~= nil
+        or enemyLower:find("prisoner", 1, true) ~= nil
 
     for _, folder in ipairs({Workspace:FindFirstChild("NPCs"), Workspace:FindFirstChild("QuestGivers"), ReplicatedStorage:FindFirstChild("NPCs")}) do
         if folder then
@@ -923,6 +925,7 @@ local function GetQuestNpcPosition(questName, enemyName)
                     local name = npc.Name:lower()
                     local matched = (questBase ~= "" and name:find(questBase, 1, true) ~= nil)
                         or (enemyLower ~= "" and name:find(enemyLower, 1, true) ~= nil)
+                        or (isJailerQuest and (name:find("jailer", 1, true) or name:find("warden", 1, true) or name:find("prison", 1, true)))
                         or name:find("quest", 1, true) ~= nil
                     if matched then
                         local dist = hrp and (pos - hrp.Position).Magnitude or 0
@@ -1029,7 +1032,7 @@ local function MatchesEnemyName(mobName, targetName)
     end
 
     if cleanTarget == "prisoner" then
-        if cleanMob:find("dangerous", 1, true) or cleanMob:find("warden", 1, true) or cleanMob:find("diretor", 1, true) then
+        if cleanMob:find("dangerous", 1, true) or cleanMob:find("ruthless", 1, true) or cleanMob:find("warden", 1, true) or cleanMob:find("diretor", 1, true) then
             return false
         end
         return cleanMob == "prisoner" or cleanMob:find("^prisoner") ~= nil
@@ -1037,6 +1040,13 @@ local function MatchesEnemyName(mobName, targetName)
 
     if cleanTarget == "dangerous prisoner" then
         return cleanMob:find("dangerous prisoner", 1, true) ~= nil
+    end
+
+    if cleanTarget == "ruthless prisoner" or cleanTarget:find("ruthless", 1, true) then
+        if cleanMob:find("warden", 1, true) or cleanMob:find("diretor", 1, true) then
+            return false
+        end
+        return cleanMob:find("ruthless", 1, true) ~= nil
     end
 
     if cleanTarget == "warden" or cleanTarget == "diretor" then
@@ -1181,7 +1191,6 @@ local function PerformFastAttack(targetEnemy)
         return
     end
 
-    -- Só equipa o soco quando há alvo para atacar
     local tool = EquipFightingStyle()
     if targetEnemy then
         HoldEnemySteady(targetEnemy)
@@ -1207,7 +1216,7 @@ local function PerformFastAttack(targetEnemy)
     end)
 end
 
--- ========== QUEST DO SABER (PORTA DA RELÍQUIA ABRE SÓ 1 VEZ + NÃO ESPERA BOSS) ==========
+-- ========== QUEST DO SABER ==========
 local SaberQuestCompleted = false
 local CurrentTargetMob = nil
 local RelicDoorOpened = false
@@ -1295,17 +1304,30 @@ local function LoadRelicDoorOpened()
 end
 
 local function HasItem(itemName)
-    local char = LocalPlayer.Character
-    local backpack = LocalPlayer:FindFirstChild("Backpack")
-    if (char and char:FindFirstChild(itemName) ~= nil) or (backpack and backpack:FindFirstChild(itemName) ~= nil) then
+    local targetLower = tostring(itemName or ""):lower()
+    if targetLower == "" then return false end
+
+    local function containerHasMatch(container)
+        if not container then return false end
+        for _, child in ipairs(container:GetChildren()) do
+            if child.Name:lower():find(targetLower, 1, true) then
+                return true
+            end
+        end
+        return false
+    end
+
+    if containerHasMatch(LocalPlayer.Character) or containerHasMatch(LocalPlayer:FindFirstChild("Backpack")) then
         return true
     end
+
     local foundInData = false
     pcall(function()
         local data = LocalPlayer:FindFirstChild("Data")
         if data then
             for _, desc in ipairs(data:GetDescendants()) do
-                if desc.Name == itemName or (desc:IsA("ValueBase") and tostring(desc.Value):lower() == itemName:lower()) then
+                if desc.Name:lower():find(targetLower, 1, true)
+                    or (desc:IsA("ValueBase") and tostring(desc.Value):lower():find(targetLower, 1, true)) then
                     foundInData = true
                     break
                 end
@@ -1316,7 +1338,14 @@ local function HasItem(itemName)
 end
 
 local function PlayerAlreadyHasSaber()
-    return HasItem("Saber")
+    if SaberQuestCompleted then
+        return true
+    end
+    if HasItem("Saber") then
+        SaberQuestCompleted = true
+        return true
+    end
+    return false
 end
 
 local function TouchTargetWithPlayer(targetObj)
@@ -1435,7 +1464,6 @@ local function TalkToRichSon()
     task.wait(0.25)
 end
 
--- Retorna true se encontrou e enfrentou o Boss; false se o Boss ainda não apareceu (para voltar ao Farm Level)
 local function DefeatBossAtSpot(bossName, spotPos)
     if PlayerAlreadyHasSaber() then
         SaberQuestCompleted = true
@@ -1878,7 +1906,7 @@ local function FlyToQuestPositionOnce(quest)
 end
 
 local function ShouldInterruptForSaberBoss()
-    if GetPlayerLevel() < Settings.SaberQuestLevel or SaberQuestCompleted or PlayerAlreadyHasSaber() then
+    if PlayerAlreadyHasSaber() or SaberQuestCompleted or GetPlayerLevel() < Settings.SaberQuestLevel then
         return false
     end
     if SaberStage == 2 and FindNearestLivingEnemy("Mob Leader") ~= nil then
@@ -2023,46 +2051,47 @@ local function FarmLoop()
                 SaveSaberStage(5)
             end
 
-            if level >= Settings.SaberQuestLevel and not SaberQuestCompleted then
+            local targetQuest = GetQuestForLevel(level)
+            if targetQuest then
+                if CurrentQuest and CurrentQuest.Name ~= targetQuest.Name then
+                    if HasActiveQuestOnScreen() then
+                        AbandonQuest()
+                        task.wait(0.4)
+                    end
+                    ResetQuestTracking()
+                end
+
+                CurrentQuest = targetQuest
+
+                if HasActiveQuestOnScreen() then
+                    QuestWasSeenOnUI = true
+                    local leftScreen = FarmWhileQuestActive(targetQuest)
+                    if leftScreen then
+                        ResetQuestTracking()
+                        task.wait(0.25)
+                    end
+                    return
+                end
+
+                if DidQuestLeaveScreen() then
+                    ResetQuestTracking()
+                    task.wait(0.25)
+                    return
+                end
+
+                local gotQuest = AcquireQuestFromNpc(targetQuest)
+                if gotQuest then
+                    return
+                end
+            end
+
+            if level >= Settings.SaberQuestLevel and not SaberQuestCompleted and not PlayerAlreadyHasSaber() then
                 local runningSaber = RunSaberQuestStep()
                 if runningSaber then
                     return
                 end
             end
 
-            local targetQuest = GetQuestForLevel(level)
-            if not targetQuest then
-                task.wait(0.8)
-                return
-            end
-
-            if CurrentQuest and CurrentQuest.Name ~= targetQuest.Name then
-                if HasActiveQuestOnScreen() then
-                    AbandonQuest()
-                    task.wait(0.4)
-                end
-                ResetQuestTracking()
-            end
-
-            CurrentQuest = targetQuest
-
-            if HasActiveQuestOnScreen() then
-                QuestWasSeenOnUI = true
-                local leftScreen = FarmWhileQuestActive(targetQuest)
-                if leftScreen then
-                    ResetQuestTracking()
-                    task.wait(0.25)
-                end
-                return
-            end
-
-            if DidQuestLeaveScreen() then
-                ResetQuestTracking()
-                task.wait(0.25)
-                return
-            end
-
-            AcquireQuestFromNpc(targetQuest)
             task.wait(0.15)
         end)
 
@@ -2135,4 +2164,4 @@ task.spawn(function()
 end)
 
 getgenv().XYRON_FIXED_LOADED = true
-print("[XYRON HUB] Carregado: Diretor (LV 230) adicionado e órbita larga ativa!")
+print("[XYRON HUB] Carregado: checagem da Saber na mochila ativa e Quest Saber ignorada se já possuir!")
